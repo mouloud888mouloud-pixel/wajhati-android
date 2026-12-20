@@ -245,7 +245,7 @@ class MainActivity : ComponentActivity() {
 
         var resultUrl: String? = null
         for (attempt in 1..90) {
-            delay(4_000)
+            delay(6000)
             val check = Request.Builder()
                 .url("https://aihorde.net/api/v2/generate/status/$id")
                 .addHeader("apikey", "0000000000")
