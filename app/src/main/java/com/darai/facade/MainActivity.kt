@@ -216,9 +216,9 @@ class MainActivity : ComponentActivity() {
             put("source_image", encoded)
             put("source_processing", "img2img")
             put("params", JSONObject().apply {
-                put("width", ((bitmap.width.coerceAtMost(768) / 64) * 64).coerceAtLeast(64))
-                put("height", ((bitmap.height.coerceAtMost(768) / 64) * 64).coerceAtLeast(64))
-                put("steps", 24)
+                put("width", ((bitmap.width.coerceAtMost(512) / 64) * 64).coerceAtLeast(64))
+                put("height", ((bitmap.height.coerceAtMost(512) / 64) * 64).coerceAtLeast(64))
+                put("steps", 18)
                 put("cfg_scale", 7.5)
                 put("n", 1)
                 put("sampler_name", "k_euler")
@@ -226,7 +226,7 @@ class MainActivity : ComponentActivity() {
             put("r2", true)
             put("shared", false)
             put("nsfw", false)
-            put("censor_nsfw", true)
+            put("censor_nsfw", false)
         }
         val media = "application/json; charset=utf-8".toMediaType()
         val submit = Request.Builder()
