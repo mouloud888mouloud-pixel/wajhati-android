@@ -216,8 +216,8 @@ class MainActivity : ComponentActivity() {
             put("source_image", encoded)
             put("source_processing", "img2img")
             put("params", JSONObject().apply {
-                put("width", bitmap.width.coerceAtMost(768))
-                put("height", bitmap.height.coerceAtMost(768))
+                put("width", ((bitmap.width.coerceAtMost(768) / 64) * 64).coerceAtLeast(64))
+                put("height", ((bitmap.height.coerceAtMost(768) / 64) * 64).coerceAtLeast(64))
                 put("steps", 24)
                 put("cfg_scale", 7.5)
                 put("n", 1)
