@@ -10,6 +10,7 @@ import android.os.Environment
 import android.view.Gravity
 import android.view.View
 import android.widget.*
+import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.*
@@ -23,7 +24,7 @@ import java.net.URL
 import java.util.concurrent.TimeUnit
 import android.util.Base64
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val client = OkHttpClient.Builder()
         .callTimeout(90, TimeUnit.SECONDS)
@@ -271,7 +272,7 @@ class MainActivity : Activity() {
             if (!response.isSuccessful) error("تعذر تنزيل التصميم النهائي")
             response.body?.bytes() ?: error("الصورة الناتجة فارغة")
         }
-        BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size) ?: error("ملف الصورة الناتجة غير صالح")
+       return BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size) ?: error("ملف الصورة الناتجة غير صالح")
     }
 
     override fun onDestroy() {
