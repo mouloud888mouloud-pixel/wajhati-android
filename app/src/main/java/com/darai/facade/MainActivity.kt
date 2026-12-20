@@ -153,7 +153,7 @@ class MainActivity : ComponentActivity() {
         try {
             val file = File(cacheDir, "facade_${System.currentTimeMillis()}.jpg")
             cameraUri = FileProvider.getUriForFile(this, "$packageName.provider", file)
-            takePhoto.launch(cameraUri)
+            takePhoto.launch(cameraUri!!)
         } catch (e: Exception) {
             status.text = "تعذر فتح الكاميرا: ${e.localizedMessage}"
         }
